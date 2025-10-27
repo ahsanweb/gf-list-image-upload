@@ -1,0 +1,364 @@
+/**
+ * Gravity Forms List Field Image Upload - Styles
+ */
+
+/* Upload Button Styles */
+.upload-image-btn {
+    background: linear-gradient(135deg, #0073aa, #005a87);
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 4px rgba(0, 115, 170, 0.2);
+    margin-bottom: 10px;
+    display: inline-block;
+    text-decoration: none;
+    min-width: 120px;
+    text-align: center;
+}
+
+.upload-image-btn:hover {
+    background: linear-gradient(135deg, #005a87, #004a73);
+    box-shadow: 0 4px 8px rgba(0, 115, 170, 0.3);
+    transform: translateY(-1px);
+}
+
+.upload-image-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 4px rgba(0, 115, 170, 0.2);
+}
+
+.upload-image-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none !important;
+}
+
+/* Remove Button Styles */
+.gform_page .gf-remove-image-btn {
+    background: linear-gradient(135deg, white, white);
+    color: white !important;
+    border: none !important;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    margin-top: 8px;
+    box-shadow: 0 2px 4px rgba(220, 53, 69, 0.2);
+}
+
+.gf-remove-image-btn:hover {
+    background: linear-gradient(135deg, #d3c0c2, #ffffff);
+    box-shadow: 0 4px 8px rgba(220, 53, 69, 0.3);
+    transform: translateY(-1px);
+}
+
+.gf-remove-image-btn:active {
+    transform: translateY(0);
+}
+
+/* Preview Container Styles */
+.gf-image-preview-container {
+    margin-top: 12px;
+    min-height: 60px;
+}
+
+.gf-image-preview {
+    background: #f8f9fa;
+    border: 2px solid #e9ecef;
+    border-radius: 8px;
+    padding: 16px;
+    text-align: center;
+    position: relative;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.gf-image-preview:hover {
+    border-color: #0073aa;
+    box-shadow: 0 4px 12px rgba(0, 115, 170, 0.15);
+}
+
+/* Preview Image Styles */
+.gf-preview-image {
+    max-width: 200px !important;
+    max-height: 200px !important;
+    width: auto;
+    height: auto;
+    border: 2px solid #dee2e6 !important;
+    border-radius: 6px !important;
+    object-fit: cover !important;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+.gform_page .gf-image-preview img {
+    width: 300px;
+    height: 150px;
+    overflow: hidden;
+    object-fit: contain !important;
+}
+
+.gf-preview-image:hover {
+    transform: scale(1.02);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+
+
+/* Image Info Styles */
+.gf-image-info {
+    margin-top: 12px;
+    font-size: 13px;
+    color: #6c757d;
+    line-height: 1.4;
+}
+
+.gf-file-name {
+    font-weight: 600;
+    color: #495057;
+    margin-bottom: 4px;
+    word-break: break-word;
+}
+
+.gf-file-size {
+    color: #6c757d;
+    font-size: 12px;
+}
+
+.gf-file-dimensions {
+    color: #6c757d;
+    font-size: 12px;
+    font-style: italic;
+    margin-top: 2px;
+}
+
+/* List Field Enhancements */
+.image-upload-converted {
+    min-width: 220px;
+    position: relative;
+}
+
+/* Drag and Drop Styles */
+.gf-drag-over {
+    border: 2px dashed #0073aa !important;
+    background-color: rgba(0, 115, 170, 0.05) !important;
+    transition: all 0.3s ease;
+}
+
+.image-upload-converted::before {
+    content: 'Drop image here or click to upload';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #6c757d;
+    font-size: 12px;
+    text-align: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    z-index: 1;
+    white-space: nowrap;
+}
+
+.image-upload-converted.gf-drag-over::before {
+    opacity: 1;
+}
+
+.image-upload-converted.gf-drag-over .upload-image-btn,
+.image-upload-converted.gf-drag-over .gf-image-preview-container {
+    opacity: 0.5;
+}
+
+/* Loading States */
+.gf-loading {
+    position: relative;
+    pointer-events: none;
+}
+
+.gf-loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    margin: -10px 0 0 -10px;
+    border: 2px solid #f3f3f3;
+    border-top: 2px solid #0073aa;
+    border-radius: 50%;
+    animation: gf-spin 1s linear infinite;
+}
+
+@keyframes gf-spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .gf-preview-image {
+        max-width: 150px;
+        max-height: 150px;
+    }
+    
+    .image-upload-converted {
+        min-width: 180px;
+    }
+    
+    .upload-image-btn {
+        font-size: 12px;
+        padding: 8px 12px;
+        min-width: 100px;
+    }
+    
+    .gf-image-preview {
+        padding: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .gf-preview-image {
+        max-width: 120px;
+        max-height: 120px;
+    }
+    
+    .image-upload-converted {
+        min-width: 150px;
+    }
+    
+    .gf-image-info {
+        font-size: 11px;
+    }
+    
+    .gf-file-name {
+        font-size: 12px;
+    }
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+    .gf-image-preview {
+        background: #2d3748;
+        border-color: #4a5568;
+        color: #e2e8f0;
+    }
+    
+    .gf-image-info {
+        color: #cbd5e0;
+    }
+    
+    .gf-file-name {
+        color: #e2e8f0;
+    }
+    
+    .gf-file-size,
+    .gf-file-dimensions {
+        color: #a0aec0;
+    }
+}
+
+/* Animation Enhancements */
+.gf-image-preview {
+    animation: gf-fadeIn 0.4s ease-out;
+}
+
+@keyframes gf-fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Success States */
+.gf-upload-success {
+    border-color: #28a745 !important;
+    background-color: rgba(40, 167, 69, 0.1) !important;
+}
+
+.gf-upload-success .gf-preview-image {
+    border-color: #28a745;
+}
+
+/* Error States */
+.gf-upload-error {
+    border-color: #dc3545 !important;
+    background-color: rgba(220, 53, 69, 0.1) !important;
+}
+
+.gf-upload-error .upload-image-btn {
+    background: linear-gradient(135deg, #dc3545, #c82333);
+}
+
+/* File Type Icons */
+.gf-file-type-icon {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    margin-right: 6px;
+    vertical-align: middle;
+    opacity: 0.7;
+}
+
+/* Accessibility Improvements */
+.upload-image-btn:focus,
+.gf-remove-image-btn:focus {
+    outline: 2px solid #0073aa;
+    outline-offset: 2px;
+}
+
+.gf-preview-image:focus {
+    outline: 2px solid #0073aa;
+    outline-offset: 2px;
+    border-radius: 6px;
+}
+
+/* High Contrast Mode */
+@media (prefers-contrast: high) {
+    .upload-image-btn {
+        background: #000;
+        border: 2px solid #fff;
+    }
+    
+    .gf-remove-image-btn {
+        background: #000;
+        border: 2px solid #fff;
+    }
+    
+    .gf-image-preview {
+        border: 2px solid #000;
+        background: #fff;
+    }
+    
+    .gf-preview-image {
+        border: 2px solid #000;
+    }
+}
+
+/* Print Styles */
+@media print {
+    .upload-image-btn,
+    .gf-remove-image-btn {
+        display: none;
+    }
+    
+    .gf-image-preview {
+        border: 1px solid #000;
+        box-shadow: none;
+    }
+    
+    .gf-preview-image {
+        max-width: 200px;
+        max-height: 200px;
+    }
+}
